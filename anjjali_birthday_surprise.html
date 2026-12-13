@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Anjjali ♡</title>
+<style>
+:root{--pink:#ff6fae;--deep:#170d27;--cream:#fff3f8}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Georgia,'Times New Roman',serif;color:#fff;background:radial-gradient(circle at 50% 10%,#58305d 0,#241331 42%,#100b1b 100%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(#fff8 1px,transparent 1px);background-size:37px 37px;opacity:.22}
+.wrap{position:relative;z-index:1;max-width:760px;margin:auto;padding:26px 18px 60px;text-align:center}
+.tag{letter-spacing:4px;text-transform:uppercase;font:11px Arial,sans-serif;color:#ffc1dc;margin-top:22px}
+h1{font-size:clamp(42px,10vw,76px);font-weight:normal;line-height:1.02;margin:15px 0 8px;text-shadow:0 0 24px #ff70ad88}
+h1 span{color:#ff9bc5;font-style:italic}
+.subtitle{color:#f6d9e8;font-size:18px;line-height:1.6}
+.panel{margin:26px auto;padding:24px 18px;border:1px solid #ffffff26;border-radius:24px;background:#ffffff0d;box-shadow:0 18px 60px #0005;backdrop-filter:blur(8px)}
+.cake-area{height:250px;display:flex;align-items:center;justify-content:center;position:relative}
+.cake{position:relative;width:190px;height:145px;margin-top:45px}
+.plate{position:absolute;bottom:0;left:-23px;width:236px;height:18px;border-radius:50%;background:linear-gradient(#fff,#d9c4d4);box-shadow:0 8px 18px #0005}
+.layer{position:absolute;left:0;width:190px;height:53px;border-radius:13px 13px 18px 18px;background:linear-gradient(90deg,#e66a9f,#ffb5ce 48%,#db5d95);box-shadow:inset 0 -8px 0 #c64b82}
+.layer.top{bottom:82px;height:37px;border-radius:50% 50% 12px 12px;background:linear-gradient(90deg,#ffe4ee,#fff8fb,#f8bfd5)}
+.layer.mid{bottom:40px}
+.layer.bottom{bottom:0;background:linear-gradient(90deg,#bd477e,#f28db5,#c34c83)}
+.drip{position:absolute;bottom:90px;left:25px;width:17px;height:26px;border-radius:0 0 12px 12px;background:#fff0f6;box-shadow:42px 3px #fff0f6,84px -2px #fff0f6,124px 4px #fff0f6}
+.candle{position:absolute;bottom:117px;left:88px;width:14px;height:48px;border-radius:5px;background:repeating-linear-gradient(45deg,#fff 0 6px,#ff78ad 6px 12px)}
+.flame{position:absolute;left:3px;top:-22px;width:9px;height:18px;background:radial-gradient(ellipse at 50% 70%,#fff7a8 0 20%,#ffb52e 45%,#ff6d38 75%);border-radius:50% 50% 45% 45%;filter:drop-shadow(0 0 10px #ffb52e);animation:flicker .8s infinite alternate}
+@keyframes flicker{to{transform:scale(.8) rotate(7deg);opacity:.8}}
+button,.upload-label{border:0;border-radius:999px;padding:14px 23px;background:linear-gradient(110deg,#ff70a9,#ff9fc5);color:#35142a;font-weight:bold;font-size:15px;cursor:pointer;box-shadow:0 8px 24px #ff70a944;transition:.2s}
+button:hover,.upload-label:hover{transform:translateY(-2px);filter:brightness(1.08)}
+button.secondary{background:#ffffff16;color:#ffe7f1;border:1px solid #ffffff35;box-shadow:none}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.message{display:none;color:#ffeaf3;font-size:20px;line-height:1.75;animation:rise .7s ease both}
+.message.show{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.heart{position:fixed;bottom:-30px;color:#ff8fbd;opacity:.6;animation:float 9s linear infinite;pointer-events:none}
+@keyframes float{to{transform:translateY(-115vh) rotate(30deg);opacity:0}}
+.photo-box{border:1px dashed #ffb4d0;border-radius:18px;padding:18px;margin-top:15px;color:#f8dce9}
+#preview{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+#preview img{width:110px;height:110px;object-fit:cover;border-radius:14px;border:2px solid #ffc1dc}
+input[type=file]{display:none}
+footer{margin-top:32px;color:#d5b8ca;font:12px Arial,sans-serif;letter-spacing:1px}
+.spark{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+</style>
+</head>
+<body>
+<div class="spark" id="spark"></div>
+<main class="wrap">
+  <div class="tag">A little surprise made with love</div>
+  <h1>Happy Birthday<br><span>Anjjali</span> ♡</h1>
+  <p class="subtitle">From Ujjawal, with a little piece of my heart.</p>
+
+  <section class="panel">
+    <div class="tag">Make a wish</div>
+    <div class="cake-area">
+      <div class="cake">
+        <div class="plate"></div><div class="layer bottom"></div><div class="layer mid"></div>
+        <div class="layer top"></div><div class="drip"></div>
+        <div class="candle"><div class="flame" id="flame"></div></div>
+      </div>
+    </div>
+    <p class="subtitle">One candle, a thousand wishes, and a day as lovely as you.</p>
+    <div class="actions">
+      <button id="blow">✨ Blow the candle</button>
+      <button class="secondary" id="gift">Open your surprise 💌</button>
+    </div>
+  </section>
+
+  <section class="panel message" id="letter">
+    <div class="tag">A note for you</div>
+    <h2 style="font-weight:normal;color:#ffb4d0">Dear Anjjali,</h2>
+    <p>May your birthday bring you endless smiles, beautiful memories, and all the happiness your heart can hold.</p>
+    <p>Keep shining, keep smiling, and never forget how special you are.</p>
+    <p style="color:#ffb4d0;font-style:italic">With love,<br>Ujjawal ♡</p>
+  </section>
+
+  <section class="panel">
+    <div class="tag">Your memories</div>
+    <h2 style="font-weight:normal">Add your favourite photos 📸</h2>
+    <p class="subtitle">Choose pictures from your phone. They stay on this page in your browser.</p>
+    <label class="upload-label" for="photos">＋ Choose photos</label>
+    <input id="photos" type="file" accept="image/*" multiple>
+    <div id="preview"></div>
+  </section>
+  <footer>MADE WITH ♡ BY UJJAWAL · JUST FOR ANJJALI</footer>
+</main>
+<script>
+const flame=document.getElementById('flame');
+document.getElementById('blow').addEventListener('click',()=>{
+  flame.style.display='none';
+  document.getElementById('blow').textContent='Wish made! ✨';
+  burst();
+});
+document.getElementById('gift').addEventListener('click',()=>{
+  const letter=document.getElementById('letter');
+  letter.classList.toggle('show');
+  document.getElementById('gift').textContent=letter.classList.contains('show')?'Close letter 💗':'Open your surprise 💌';
+  if(letter.classList.contains('show')){letter.scrollIntoView({behavior:'smooth',block:'center'});burst();}
+});
+document.getElementById('photos').addEventListener('change',e=>{
+  const box=document.getElementById('preview');box.innerHTML='';
+  [...e.target.files].slice(0,12).forEach(file=>{
+    const img=document.createElement('img');img.alt='A memory';img.src=URL.createObjectURL(file);box.appendChild(img);
+  });
+});
+function burst(){
+  for(let i=0;i<28;i++){
+    const el=document.createElement('span');el.textContent=['♡','✦','✨','♥'][i%4];
+    el.style.cssText=`position:fixed;left:${Math.random()*100}vw;top:${25+Math.random()*55}vh;color:${i%2?'#ff9fc5':'#ffe8a8'};font-size:${14+Math.random()*22}px;z-index:5;pointer-events:none;transition:transform 1.8s ease,opacity 1.8s ease`;
+    document.body.appendChild(el);
+    requestAnimationFrame(()=>{el.style.transform=`translate(${(Math.random()-.5)*180}px,${-100-Math.random()*260}px) rotate(${Math.random()*180}deg)`;el.style.opacity='0';});
+    setTimeout(()=>el.remove(),1900);
+  }
+}
+setInterval(()=>{const h=document.createElement('div');h.className='heart';h.textContent='♡';h.style.left=Math.random()*100+'vw';h.style.fontSize=14+Math.random()*24+'px';document.body.appendChild(h);setTimeout(()=>h.remove(),9000)},900);
+</script>
+</body>
+</html>
